@@ -32,9 +32,18 @@ void display() {
     if(front == -1) {
         printf("queue is empty\n");
     } else {
-        for(int i = front; i <= rear; i++) {
+        int i = front;
+
+        while(1) {
             printf("%d ", a[i]);
+
+            if(i == rear) {
+                break;
+            }
+
+            i = (i + 1) % SIZE;
         }
+
         printf("\n");
     }
 }
