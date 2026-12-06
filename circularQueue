@@ -1,0 +1,63 @@
+#include <stdio.h>
+#define SIZE 5
+int a[SIZE];
+int front = -1, rear = -1;
+void enqueue(int value) {
+    if((rear + 1) % SIZE == front) {
+        printf("queue is full\n");
+    } else {
+        if(front == -1) {
+            front = 0;
+        }
+        rear = (rear + 1) % SIZE;
+        a[rear] = value;
+    }
+}
+
+void dequeue() {
+    if(front == -1) {
+        printf("queue is empty\n");
+    } else {
+        printf("dequeued element: %d\n", a[front]);
+        if (front == rear) {
+            front = -1;
+            rear = -1;
+        } else {
+            front = (front + 1) % SIZE;
+        }
+    }
+}
+
+void display() {
+    if(front == -1) {
+        printf("queue is empty\n");
+    } else {
+        for(int i = front; i <= rear; i++) {
+            printf("%d ", a[i]);
+        }
+        printf("\n");
+    }
+}
+
+void peek() {
+    if(front == -1) {
+        printf("queue is empty\n");
+    } else {
+        printf("front element: %d\n", a[front]);
+    }
+}
+
+int main() {
+    enqueue(10);
+    enqueue(20);
+    enqueue(30);
+    display();
+    dequeue();
+    display();
+    dequeue();
+    display();
+    dequeue();
+    display();
+    peek();
+    return 0;
+}
