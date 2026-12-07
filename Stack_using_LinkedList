@@ -38,6 +38,18 @@ int isEmpty() {
     return top == NULL;
 }
 
+void display() {
+    struct node *temp = top;
+    if(top == NULL) {
+        printf("underflow\n");
+    } else {
+        while(temp != NULL) {
+            printf("%d ", temp->data);
+            temp = temp->next;
+        }
+    }
+}
+
 int main() {
     push(10);
     push(20);
@@ -47,5 +59,6 @@ int main() {
     peek();
     push(40);
     peek();
+    display();
     return 0;
 }
