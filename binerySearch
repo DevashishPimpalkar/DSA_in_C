@@ -1,0 +1,28 @@
+#include <stdio.h>
+
+int main() {
+    int a[9] = {10, 20, 30, 40, 50, 60, 70, 80, 90};
+    int i, key, n = 9, high = n - 1, low = 0, mid, found = 0;
+
+    printf("enter key: ");
+    scanf("%d", &key);
+
+    while(low <= high) {
+        mid = (high + low) / 2;
+        if(a[mid] == key) {
+            printf("element found at index: %d", mid);
+            found = 1;
+            break;
+        } else if(key < a[mid]) {
+            high = mid - 1;
+        } else {
+            low = mid + 1;
+        }
+    }
+   
+    if(found != 1) {
+        printf("not found\n");
+    }
+
+    return 0;
+}
