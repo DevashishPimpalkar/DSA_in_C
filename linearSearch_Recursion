@@ -1,0 +1,24 @@
+#include <stdio.h>
+
+int Search(int a[], int n, int key) {
+    if(n == 0) {
+        return -1;
+    }
+    if(a[n - 1] == key) {
+        return n - 1;
+    }
+
+    return Search(a, n - 1, key);
+}
+
+int main() {
+    int a[5] = {10, 20, 30, 40, 50};
+    int result = Search(a, 5, 30);
+    if(result == -1) {
+        printf("not found\n");
+    } else {
+        printf("found at: %d", result);
+    }
+
+    return 0;
+}
