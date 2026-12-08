@@ -1,34 +1,33 @@
 #include <stdio.h>
-int a[5];
-int front = -1, rear = -1;
+#define SIZE 5
+int a[SIZE], front = -1, rear = -1;
+
 void enqueue(int value) {
-    if(rear == 4) {
-        printf("queue is full\n");
+    if(rear == SIZE - 1) {
+        printf("queue overflow\n");
     } else {
         if(front == -1) {
             front = 0;
         }
-        rear++;
-        a[rear] = value;
+        a[++rear] = value;
     }
 }
 
 void dequeue() {
-    if(front == -1) {
-        printf("queue is empty\n");
+    if(front > rear || front == -1) {
+        printf("underflow\n");
     } else {
-        if (front == rear) {
-            front = -1;
-            rear = -1;
-        } else {
-            front++;
+        if(front > rear) {
+            front = rear = -1;
         }
+        front++;
     }
 }
 
 void display() {
-    if(front == -1) {
-        printf("queue is empty\n");
+    if(front == -1 || front > rear) {
+        printf("empty\n");
+        return;
     } else {
         for(int i = front; i <= rear; i++) {
             printf("%d ", a[i]);
@@ -41,10 +40,6 @@ int main() {
     enqueue(10);
     enqueue(20);
     enqueue(30);
-    display();
-    dequeue();
-    display();
-    dequeue();
     display();
     dequeue();
     display();
